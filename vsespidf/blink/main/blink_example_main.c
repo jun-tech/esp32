@@ -34,7 +34,7 @@ void led_task(void *pvParameters)
         // 开关灯
         gpio_set_level(BLINK_GPIO, s_led_state);
         // 1秒闪一次
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(1));
     }
 
     // 执行完毕需要删除任务，不然freertos会认为假死而重启，一般上面的循环不会到这里

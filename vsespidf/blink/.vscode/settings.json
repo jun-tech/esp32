@@ -1,13 +1,18 @@
 {
   "C_Cpp.intelliSenseEngine": "default",
   "idf.adapterTargetName": "esp32",
-  "idf.port": "COM4",
+  "idf.port": "COM232",
   "idf.flashType": "UART",
   "files.associations": {
     "freertos.h": "c"
   },
   "idf.openOcdConfigs": [
-    "board/esp32-bridge.cfg"
+    "board/esp32c3-ftdi.cfg"
   ],
-  "idf.currentSetup": "E:/espressif-versions/v4.4.5/frameworks/esp-idf-v4.4.5/"
+  "idf.currentSetup": "E:/espressif-versions/v4.4.5/frameworks/esp-idf-v4.4.5/",
+  "idf.customExtraVars": {
+    "IDF_CCACHE_ENABLE": "1",
+    "OPENOCD_SCRIPTS": "E:\\espressif-versions\\v4.4.5\\tools\\openocd-esp32\\v0.11.0-esp32-20221026\\openocd-esp32\\share\\openocd\\scripts",
+    "IDF_TARGET": "esp32c3"
+  }
 }
