@@ -21,7 +21,7 @@
 
 #define DEFAULT_VREF 1100  // 默认参考电压（mV），无 eFuse 校准数据时使用
 #define NO_OF_SAMPLES 16   // 软件滤波采样次数
-#define DIVIDER_RATIO 3.0f // 硬件分压比例（例如两个 100kΩ 电阻 1/3 分压，比例为 3）
+#define DIVIDER_RATIO 3.0f // 硬件分压比例（例如三个 100kΩ 电阻 1/3 分压，比例为 3，目的是把电压降到2.5V以下进行测量）
 
 static const char *TAG = "BATTERY_ADC";
 
