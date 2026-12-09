@@ -74,6 +74,35 @@ void mux_select_channel(uint8_t channel)
     if (channel > 15)
         return;
 
+    // 定义一个二维数组，用来存储16个通道对应的选择引脚的状态
+    // int muxChannel[16][4] = {
+    //     {0, 0, 0, 0}, // 通道0
+    //     {1, 0, 0, 0}, // 通道1
+    //     {0, 1, 0, 0}, // 通道2
+    //     {1, 1, 0, 0}, // 通道3
+    //     {0, 0, 1, 0}, // 通道4
+    //     {1, 0, 1, 0}, // 通道5
+    //     {0, 1, 1, 0}, // 通道6
+    //     {1, 1, 1, 0}, // 通道7
+    //     {0, 0, 0, 1}, // 通道8
+    //     {1, 0, 0, 1}, // 通道9
+    //     {0, 1, 0, 1}, // 通道10
+    //     {1, 1, 0, 1}, // 通道11
+    //     {0, 0, 1, 1}, // 通道12
+    //     {1, 0, 1, 1}, // 通道13
+    //     {0, 1, 1, 1}, // 通道14
+    //     {1, 1, 1, 1}  // 通道15
+    // };
+
+    // // 循环设置选择引脚的状态，根据通道编号和二维数组的值
+    // for (int i = 0; i < 4; i++)
+    // {
+    //     gpio_set_level(MUX_S0_PIN, muxChannel[channel][i]);
+    //     gpio_set_level(MUX_S1_PIN, muxChannel[channel][i]);
+    //     gpio_set_level(MUX_S2_PIN, muxChannel[channel][i]);
+    //     gpio_set_level(MUX_S3_PIN, muxChannel[channel][i]);
+    // }
+
     // 根据二进制位设置 S0-S3
     // S0 是最低位 (LSB), S3 是最高位 (MSB)
     gpio_set_level(MUX_S0_PIN, (channel >> 0) & 0x01);
@@ -83,7 +112,7 @@ void mux_select_channel(uint8_t channel)
 
     // 切换通道后需要短暂延时等待信号稳定
     // CD74HC4067 切换速度很快，但在高阻抗电路中可能需要微秒级延时
-    esp_rom_delay_us(0);
+    esp_rom_delay_us(10);
 }
 
 // 读取指定通道的原始值
